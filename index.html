@@ -873,11 +873,66 @@
       overflow: hidden;
       background: var(--cream);
     }
-    .map-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
+    .church-map,
+    .map-fallback {
+      position: absolute;
+      inset: 0;
+    }
+    .church-map {
+      visibility: hidden;
+    }
+    .map-box.is-ready .church-map {
+      visibility: visible;
+    }
+    .map-box.is-ready .map-fallback {
+      display: none;
+    }
+    .map-fallback {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--charcoal);
+    }
+    .church-map-marker {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+    }
+    .church-map-marker-label {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--cream);
+      color: var(--charcoal);
+      font: 600 13px/1.4 'Inter', 'Noto Sans KR', sans-serif;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(28, 28, 28, .15);
+    }
+    .church-map-marker-pin {
+      position: relative;
+      width: 28px;
+      height: 34px;
+      background: var(--gold);
+      clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+    }
+    .church-map-marker-pin::before,
+    .church-map-marker-pin::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      background: var(--charcoal);
+      transform: translateX(-50%);
+    }
+    .church-map-marker-pin::before {
+      top: 5px;
+      width: 3px;
+      height: 17px;
+    }
+    .church-map-marker-pin::after {
+      top: 10px;
+      width: 13px;
+      height: 3px;
     }
 
     /* ── FOOTER ── */
@@ -1281,19 +1336,15 @@
           <div class="divider"></div>
 
           <div class="map-box">
-            <iframe
-              src="https://www.google.com/maps/d/u/0/embed?mid=1yQxfi1wYCkn8mnRyNFRM_jPBHhdg1z0&amp;ehbc=2E312F"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              title="Church location map"
-              allowfullscreen></iframe>
+            <div class="church-map" id="church-map" role="region" aria-label="Light and Love Church location map"></div>
+            <p class="map-fallback" role="status" data-i18n="contact.mapUnavailable">Use the directions link below to find the church.</p>
           </div>
 
           <div class="contact-detail">
             <div class="contact-detail-label" data-i18n="contact.addressLabel">Address</div>
             <div class="contact-detail-value">
-              <span data-i18n-html="contact.addressValue">824 Waukegan Rd<br>Deerfield, IL 60015</span><br>
-              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=824+Waukegan+Rd%2C+Deerfield%2C+IL+60015"
+              <span id="church-address"><span>824 Waukegan Rd</span><br><span>Deerfield, IL 60015</span></span><br>
+              <a id="church-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=824+Waukegan+Rd%2C+Deerfield%2C+IL+60015"
                  target="_blank"
                  rel="noopener noreferrer"
                  data-i18n="contact.openInMaps">Open in Maps</a>
@@ -1566,5 +1617,6 @@
 
     applyLang(detectInitialLang());
   </script>
+  <script src="./assets/church-map.js" defer></script>
 </body>
 </html>

@@ -8,3 +8,8 @@
   from = "/api/sermons"
   to = "/.netlify/functions/sermons"
   status = 200
+
+[[redirects]]
+  from = "/api/church-map-config"
+  to = "/.netlify/functions/church-map-config"
+  status = 200

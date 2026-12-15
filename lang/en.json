@@ -95,7 +95,7 @@
     "label": "Find Us",
     "pin": "824 Waukegan Rd, Deerfield, IL",
     "addressLabel": "Address",
-    "addressValue": "824 Waukegan Rd<br>Deerfield, IL 60015",
+    "mapUnavailable": "Use the directions link below to find the church.",
     "openInMaps": "Open in Maps",
     "phoneLabel": "Phone",
     "formTitle": "Send Us a Message",

@@ -95,7 +95,7 @@
     "label": "오시는 길",
     "pin": "824 Waukegan Rd, Deerfield, IL",
     "addressLabel": "주소",
-    "addressValue": "824 Waukegan Rd<br>Deerfield, IL 60015",
+    "mapUnavailable": "아래 지도 링크에서 교회로 오는 길을 확인하세요.",
     "openInMaps": "지도에서 열기",
     "phoneLabel": "전화",
     "formTitle": "메시지 보내기",
