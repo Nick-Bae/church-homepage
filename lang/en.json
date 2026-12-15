@@ -96,6 +96,7 @@
     "pin": "824 Waukegan Rd, Deerfield, IL",
     "addressLabel": "Address",
     "addressValue": "824 Waukegan Rd<br>Deerfield, IL 60015",
+    "openInMaps": "Open in Maps",
     "phoneLabel": "Phone",
     "formTitle": "Send Us a Message",
     "nameLabel": "Name",

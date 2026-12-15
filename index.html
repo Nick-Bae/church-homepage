@@ -878,7 +878,6 @@
       height: 100%;
       border: 0;
       display: block;
-      pointer-events: none;
     }
 
     /* ── FOOTER ── */
@@ -1281,22 +1280,24 @@
           <p class="section-label" data-i18n="contact.label">Find Us</p>
           <div class="divider"></div>
 
-          <a class="map-box"
-             href="https://www.google.com/maps/dir/?api=1&destination=824+Waukegan+Rd%2C+Deerfield%2C+IL+60015"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Open church location in Google Maps">
+          <div class="map-box">
             <iframe
-              src="https://www.google.com/maps?q=824+Waukegan+Rd,+Deerfield,+IL+60015&z=15&output=embed"
+              src="https://www.google.com/maps/d/u/0/embed?mid=1yQxfi1wYCkn8mnRyNFRM_jPBHhdg1z0&amp;ehbc=2E312F"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               title="Church location map"
               allowfullscreen></iframe>
-          </a>
+          </div>
 
           <div class="contact-detail">
             <div class="contact-detail-label" data-i18n="contact.addressLabel">Address</div>
-            <div class="contact-detail-value" data-i18n-html="contact.addressValue">824 Waukegan Rd<br>Deerfield, IL 60015</div>
+            <div class="contact-detail-value">
+              <span data-i18n-html="contact.addressValue">824 Waukegan Rd<br>Deerfield, IL 60015</span><br>
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=824+Waukegan+Rd%2C+Deerfield%2C+IL+60015"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-i18n="contact.openInMaps">Open in Maps</a>
+            </div>
           </div>
           <div class="contact-detail">
             <div class="contact-detail-label" data-i18n="contact.phoneLabel">Phone</div>
