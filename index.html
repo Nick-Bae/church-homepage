@@ -175,10 +175,101 @@
     }
 
     .hero-text {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 80px 64px 80px 80px;
+    }
+
+    .hero-mesh {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .mesh-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(64px);
+      will-change: transform, opacity;
+    }
+
+    .mesh-orb-1 {
+      top: -80px;
+      left: -64px;
+      width: 384px;
+      height: 384px;
+      background: radial-gradient(circle,
+        rgba(227, 194, 138, 0.48) 0%,
+        rgba(243, 239, 230, 0.25) 45%,
+        rgba(247, 244, 239, 0) 75%);
+      animation: meshOrbit1 16s ease-in-out infinite;
+    }
+
+    .mesh-orb-2 {
+      bottom: 0;
+      right: 0;
+      width: 384px;
+      height: 384px;
+      background: radial-gradient(circle,
+        rgba(182, 152, 100, 0.28) 0%,
+        rgba(234, 228, 215, 0.35) 50%,
+        rgba(247, 244, 239, 0) 75%);
+      animation: meshOrbit2 20s ease-in-out infinite;
+    }
+
+    .mesh-orb-3 {
+      top: 33%;
+      left: 33%;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle,
+        rgba(227, 194, 138, 0.36) 0%,
+        rgba(247, 244, 239, 0) 70%);
+      animation: meshOrbit3 14s ease-in-out infinite;
+    }
+
+    .pointer-glow-orb {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(48px);
+      transform: translate3d(-50%, -50%, 0);
+      background: radial-gradient(circle,
+        rgba(227, 194, 138, 0.42) 0%,
+        rgba(182, 152, 100, 0.14) 40%,
+        rgba(247, 244, 239, 0) 72%);
+      will-change: transform;
+      transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-text > :not(.hero-mesh) {
+      position: relative;
+      z-index: 20;
+    }
+
+    @keyframes meshOrbit1 {
+      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); opacity: 0.55; }
+      33% { transform: translate3d(10%, 8%, 0) scale(1.12); opacity: 0.72; }
+      66% { transform: translate3d(-6%, 12%, 0) scale(0.96); opacity: 0.60; }
+    }
+
+    @keyframes meshOrbit2 {
+      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1.05); opacity: 0.45; }
+      50% { transform: translate3d(-12%, -8%, 0) scale(1.18); opacity: 0.68; }
+    }
+
+    @keyframes meshOrbit3 {
+      0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); opacity: 0.40; }
+      50% { transform: translate3d(8%, -10%, 0) scale(1.10); opacity: 0.62; }
     }
 
     .hero-label {
@@ -1005,8 +1096,14 @@
     @media (prefers-reduced-motion: reduce) {
       .hero-curves::before,
       .hero-curves::after,
-      .hero-visual::after {
-        animation: none;
+      .hero-visual::after,
+      .mesh-orb-1,
+      .mesh-orb-2,
+      .mesh-orb-3 {
+        animation: none !important;
+      }
+      .pointer-glow-orb {
+        transition: none !important;
       }
     }
 
@@ -1107,7 +1204,13 @@
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-text">
+    <div class="hero-text" id="organic-mesh-panel">
+      <div class="hero-mesh" aria-hidden="true">
+        <div class="mesh-orb mesh-orb-1"></div>
+        <div class="mesh-orb mesh-orb-2"></div>
+        <div class="mesh-orb mesh-orb-3"></div>
+        <div id="pointer-glow" class="pointer-glow-orb"></div>
+      </div>
       <p class="hero-label" data-i18n="hero.label">Welcome Home</p>
       <h1 class="hero-h1" data-i18n-html="hero.title">Light and Love<br><em>Church</em></h1>
       <p class="hero-body" data-i18n-html="hero.body">
@@ -1426,6 +1529,24 @@
   </footer>
 
   <script>
+    // Pointer-reactive glow on left hero panel
+    (function () {
+      const panel = document.getElementById('organic-mesh-panel');
+      const glow = document.getElementById('pointer-glow');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (panel && glow && !prefersReduced) {
+        panel.addEventListener('pointermove', (e) => {
+          const rect = panel.getBoundingClientRect();
+          const offsetX = e.clientX - rect.left - rect.width / 2;
+          const offsetY = e.clientY - rect.top - rect.height / 2;
+          glow.style.transform = `translate3d(calc(-50% + ${offsetX * 0.75}px), calc(-50% + ${offsetY * 0.75}px), 0)`;
+        });
+        panel.addEventListener('pointerleave', () => {
+          glow.style.transform = 'translate3d(-50%, -50%, 0)';
+        });
+      }
+    })();
+
     // Navbar scroll shadow
     const nav = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
